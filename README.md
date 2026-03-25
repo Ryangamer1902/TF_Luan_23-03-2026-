@@ -44,17 +44,64 @@ sync executado
 
 ## Cron job no Linux/WSL
 
-Abra o crontab:
+### Passo a passo no WSL
+
+1. Abra o WSL.
+2. Entre na pasta do projeto. Se o projeto estiver no Desktop do Windows, normalmente o caminho no WSL será parecido com este:
+
+```bash
+cd /mnt/c/Users/User/Desktop/"Nova pasta"
+```
+
+3. Confirme que você está na pasta certa:
+
+```bash
+pwd
+ls
+```
+
+4. Teste o command manualmente dentro do WSL:
+
+```bash
+node command sync
+```
+
+Saída esperada:
+
+```bash
+sync executado
+```
+
+5. Abra o crontab:
 
 ```bash
 crontab -e
 ```
 
-Adicione a linha abaixo, ajustando o caminho do projeto conforme a sua máquina:
+6. Se for a primeira vez, escolha um editor. O mais simples costuma ser `nano`.
+7. No final do arquivo, cole a linha abaixo, ajustando o caminho do projeto conforme a sua máquina:
 
 ```cron
-*/4 * 10-31 * 1-5 cd /caminho/do/projeto && node command sync >> cron.log 2>&1
+*/4 * 10-31 * 1-5 cd /mnt/c/Users/User/Desktop/"Nova pasta" && node command sync >> cron.log 2>&1
 ```
+
+8. Salve o arquivo e saia do editor.
+
+Se estiver usando `nano`:
+
+```bash
+Ctrl + O
+Enter
+Ctrl + X
+```
+
+9. Confira se a regra foi salva:
+
+```bash
+crontab -l
+```
+
+10. Tire um print da tela mostrando o `crontab -e` ou o `crontab -l` com a regra cadastrada para anexar na entrega.
 
 ### Leitura da expressão
 

@@ -1,11 +1,25 @@
 # TF - IS - Aula 05 - Cronjobs e Webhooks
 
+Projeto da atividade com:
+
+- webhook em Express
+- command executado por `node command [comando]`
+- documentação do cron job no Linux/WSL
+
 ## Requisitos implementados
 
 - Rota `POST /webhook/payment`
 - Command `sync` em `./app/Commands`
 - Entrypoint de comandos com `node command [comando]`
 - Regra de cron documentada para Linux/WSL
+
+## Resumo da entrega
+
+- Repositório do projeto criado
+- Rota `POST /webhook/payment` implementada
+- Command `sync` criado em `./app/Commands`
+- Regra de cron pronta para configurar no WSL
+- Evidência do cron orientada no passo a passo abaixo
 
 ## Como executar o projeto
 
@@ -15,6 +29,21 @@ npm start
 ```
 
 Servidor padrão: `http://localhost:3333`
+
+## Estrutura principal
+
+```text
+.
+|-- app/
+|   `-- Commands/
+|       `-- sync.js
+|-- app.js
+|-- command
+|-- cronjob.txt
+|-- package.json
+|-- README.md
+`-- server.js
+```
 
 ## Testar o webhook
 
@@ -132,6 +161,69 @@ crontab -l
 - Command `sync` funcionando com `node command sync`
 - Regra do cron adicionada no WSL com `crontab -e`
 - Print do cron job salvo para anexar no formulário
+
+## Comandos prontos para copiar
+
+### No Windows PowerShell
+
+Instalar dependencias:
+
+```powershell
+cd "C:\Users\User\Desktop\Nova pasta"
+npm install
+```
+
+Iniciar o servidor:
+
+```powershell
+cd "C:\Users\User\Desktop\Nova pasta"
+npm start
+```
+
+Executar o command:
+
+```powershell
+cd "C:\Users\User\Desktop\Nova pasta"
+node command sync
+```
+
+Testar o webhook:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "http://localhost:3333/webhook/payment" -ContentType "application/json" -Body '{"event":"payment.approved"}'
+```
+
+### No WSL
+
+Entrar na pasta do projeto:
+
+```bash
+cd /mnt/c/Users/User/Desktop/"Nova pasta"
+```
+
+Testar o command:
+
+```bash
+node command sync
+```
+
+Abrir o crontab:
+
+```bash
+crontab -e
+```
+
+Listar a regra salva:
+
+```bash
+crontab -l
+```
+
+Linha do cron para colar:
+
+```cron
+*/4 * 10-31 * 1-5 cd /mnt/c/Users/User/Desktop/"Nova pasta" && node command sync >> cron.log 2>&1
+```
 
 ## Evidências para entrega
 

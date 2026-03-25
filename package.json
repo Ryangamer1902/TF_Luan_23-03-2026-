@@ -1,0 +1,17 @@
+{
+  "name": "tf-is-aula-05-cronjobs-webhooks",
+  "version": "1.0.0",
+  "description": "Projeto da aula 05 com webhook em Express e command para cron job.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "command:sync": "node command sync"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

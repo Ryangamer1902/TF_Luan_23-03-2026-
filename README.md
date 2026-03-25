@@ -47,20 +47,34 @@ sync executado
 ### Passo a passo no WSL
 
 1. Abra o WSL.
-2. Entre na pasta do projeto. Se o projeto estiver no Desktop do Windows, normalmente o caminho no WSL será parecido com este:
+2. Se quiser descobrir o caminho exato da sua pasta no WSL, confira as pastas do Windows montadas em `/mnt/c`:
+
+```bash
+ls /mnt/c/Users
+```
+
+3. Entre na pasta do projeto. Se o projeto estiver no Desktop do Windows, normalmente o caminho no WSL será parecido com este:
 
 ```bash
 cd /mnt/c/Users/User/Desktop/"Nova pasta"
 ```
 
-3. Confirme que você está na pasta certa:
+Se o nome do seu usuário for diferente de `User`, troque essa parte do caminho.
+
+Uma forma segura de montar o caminho é:
+
+```bash
+cd /mnt/c/Users/SEU_USUARIO/Desktop/"Nova pasta"
+```
+
+4. Confirme que você está na pasta certa:
 
 ```bash
 pwd
 ls
 ```
 
-4. Teste o command manualmente dentro do WSL:
+5. Teste o command manualmente dentro do WSL:
 
 ```bash
 node command sync
@@ -72,20 +86,20 @@ Saída esperada:
 sync executado
 ```
 
-5. Abra o crontab:
+6. Abra o crontab:
 
 ```bash
 crontab -e
 ```
 
-6. Se for a primeira vez, escolha um editor. O mais simples costuma ser `nano`.
-7. No final do arquivo, cole a linha abaixo, ajustando o caminho do projeto conforme a sua máquina:
+7. Se for a primeira vez, escolha um editor. O mais simples costuma ser `nano`.
+8. No final do arquivo, cole a linha abaixo, ajustando o caminho do projeto conforme a sua máquina:
 
 ```cron
 */4 * 10-31 * 1-5 cd /mnt/c/Users/User/Desktop/"Nova pasta" && node command sync >> cron.log 2>&1
 ```
 
-8. Salve o arquivo e saia do editor.
+9. Salve o arquivo e saia do editor.
 
 Se estiver usando `nano`:
 
@@ -95,13 +109,13 @@ Enter
 Ctrl + X
 ```
 
-9. Confira se a regra foi salva:
+10. Confira se a regra foi salva:
 
 ```bash
 crontab -l
 ```
 
-10. Tire um print da tela mostrando o `crontab -e` ou o `crontab -l` com a regra cadastrada para anexar na entrega.
+11. Tire um print da tela mostrando o `crontab -e` ou o `crontab -l` com a regra cadastrada para anexar na entrega.
 
 ### Leitura da expressão
 
@@ -110,6 +124,14 @@ crontab -l
 - `10-31`: do dia 10 até o final possível do mês
 - `*`: qualquer mês
 - `1-5`: de segunda a sexta
+
+### Checklist rapido da entrega
+
+- Projeto publicado no GitHub
+- Rota `POST /webhook/payment` funcionando
+- Command `sync` funcionando com `node command sync`
+- Regra do cron adicionada no WSL com `crontab -e`
+- Print do cron job salvo para anexar no formulário
 
 ## Evidências para entrega
 
